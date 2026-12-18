@@ -10,6 +10,7 @@ abstract interface class CloudProviderService {
     CloudAccount account,
     String? parentId,
   );
+  Future<List<CloudFileItem>> searchFiles(CloudAccount account, String query);
   Future<String?> createFolder(
     CloudAccount account,
     String name,

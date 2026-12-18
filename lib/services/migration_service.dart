@@ -19,10 +19,7 @@ class MigrationService {
     return VerificationStatus.providerVerified;
   }
 
-  String sha256(List<int> bytes) =>
-      crypto.sha256.convert(bytes).toString();
-
-  bool canApproveDeletion(MigrationItem item) => item.mayDeleteOriginal;
+  String sha256(List<int> bytes) => crypto.sha256.convert(bytes).toString();
 
   MigrationItem start({
     required String id,
@@ -32,17 +29,16 @@ class MigrationService {
     required String destinationPath,
     required String fileName,
     required int fileSize,
-  }) =>
-      MigrationItem(
-        id: id,
-        sourceAccountId: sourceAccountId,
-        destinationAccountId: destinationAccountId,
-        sourcePath: sourcePath,
-        destinationPath: destinationPath,
-        fileName: fileName,
-        fileSize: fileSize,
-        status: MigrationStatus.pending,
-        verification: VerificationStatus.notStarted,
-        createdAt: DateTime.now(),
-      );
+  }) => MigrationItem(
+    id: id,
+    sourceAccountId: sourceAccountId,
+    destinationAccountId: destinationAccountId,
+    sourcePath: sourcePath,
+    destinationPath: destinationPath,
+    fileName: fileName,
+    fileSize: fileSize,
+    status: MigrationStatus.pending,
+    verification: VerificationStatus.notStarted,
+    createdAt: DateTime.now(),
+  );
 }
